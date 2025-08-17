@@ -29,7 +29,10 @@ def get_youtube_video_details(query: str):
         return None, None, None
 
 def get_roadmap_from_image(image):
-    """Generates a learning roadmap from a syllabus image using Gemini."""
+    """
+    Generates a roadmap from an image, then enriches and filters it to only
+    include subtopics for which a YouTube video can be found.
+    """
     prompt = (
         "Analyze the provided syllabus image. Extract the main topics and their subtopics. "
         "For each subtopic, also generate a simple, 30-minute mini-project idea. "
@@ -39,10 +42,32 @@ def get_roadmap_from_image(image):
     try:
         response = client.models.generate_content(
             model=MODEL_NAME,
-            contents=types.Content(parts=[types.Part(text=prompt), types.Part.from_bytes(image)])
+            contents=[prompt, image]
         )
         json_text = response.text.strip().replace("```json", "").replace("```", "")
-        return json.loads(json_text)
+        roadmap_data = json.loads(json_text)
+
+        final_enriched_subtopics = []
+        topic_name_for_search = roadmap_data.get("title", "learning topic")
+        
+        all_potential_subtopics = []
+        for topic in roadmap_data.get("topics", []):
+            all_potential_subtopics.extend(topic.get("subtopics", []))
+            
+        for subtopic in all_potential_subtopics:
+
+            video_url, embed_url, _ = get_youtube_video_details(f"{topic_name_for_search} {subtopic['subtopic_name']}")
+            
+            if video_url and embed_url:
+                subtopic['video_url'] = video_url
+                subtopic['video_embed_url'] = embed_url
+                final_enriched_subtopics.append(subtopic)
+        
+        if roadmap_data.get("topics"):
+            roadmap_data["topics"][0]["subtopics"] = final_enriched_subtopics
+        
+        return roadmap_data
+
     except Exception as e:
         print(f"Error processing image with Gemini: {e}")
         return {"error": "Failed to parse syllabus from image."}
