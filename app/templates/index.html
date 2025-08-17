@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block title %}LearnPod.ai - Generate New Roadmap{% endblock %}
+
+{% block content %}
+<header> <img src="../static/images/trust_me.png" height="140px" width="180px">
+
+    <span id="span_username" style="display:block; text-align:center; color:#2c8105; margin-bottom:20px;">
+        Welcome, {{ current_user.username }} 😎
+    </span>
+
+    <h2>Turn hours of SEARCHING to hours of LEARNING</h2>
+    <p>Videos + Checklist + Projects = 😎
+    <p>
+    <p>Choose how you want to create your learning path.</p>
+</header>
+
+{% if current_user %}
+<form id="upload-form" action="{{ request.url_for('generate_roadmap') }}" method="POST" enctype="multipart/form-data">
+    <div class="generation-options">
+        <label>
+            <input type="radio" name="generation_type" value="image" checked>
+            Upload Syllabus Image
+        </label>
+        <label>
+            <input type="radio" name="generation_type" value="topic">
+            Enter a Topic to Learn
+        </label>
+    </div>
+
+    <div id="image-input-container" class="form-group-dynamic">
+        <input type="file" id="syllabus-image-input" name="syllabus_image" accept="image/*">
+    </div>
+
+    <div id="topic-input-container" class="form-group-dynamic hidden">
+        <p>What topic would you like to create a learning path for?</p>
+        <input type="text" id="topic-name-input" name="topic_name" placeholder="e.g., 'Python for Data Science'">
+    </div>
+
+    <button type="submit" id="generate-btn">Generate & Save Roadmap</button>
+</form>
+<div id="loader" class="hidden">
+    <div class="spinner"></div>
+    <p>Analyzing and building your roadmap... This may take a moment.</p>
+</div>
+{% else %}
+<div class="auth-prompt">
+    <p>Please <a href="{{ request.url_for('login_page') }}">log in</a> or <a
+            href="{{ request.url_for('signup_page') }}">sign up</a> to generate and save your roadmaps.</p>
+</div>
+{% endif %}
+{% endblock %}

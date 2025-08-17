@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}LearnPod.ai - My Roadmaps{% endblock %}
+{% block content %}
+<header class="page-header">
+    <h1>My Saved Roadmaps</h1>
+    <a href="{{ request.url_for('index') }}" class="button-primary">+ Generate New</a>
+</header>
+<div class="roadmap-list">
+    {% if roadmaps %}
+        {% for roadmap in roadmaps %}
+            <div class="roadmap-list-item">
+                <h3>{{ roadmap.title }}</h3>
+                <a href="{{ request.url_for('roadmap_view', roadmap_id=roadmap.id) }}">View Roadmap</a>
+            </div>
+        {% endfor %}
+    {% else %}
+        <p>You haven't generated any roadmaps yet. <a href="{{ request.url_for('index') }}">Create your first one!</a></p>
+    {% endif %}
+</div>
+{% endblock %}

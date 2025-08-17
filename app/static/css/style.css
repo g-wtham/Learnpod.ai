@@ -1,0 +1,264 @@
+
+body {
+    height: 0;
+
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.6;
+  background-color: #f4f7f9;
+  color: #000000;
+  margin: 0;
+  padding-top: 50px;
+}
+.container {
+    width: 90%;
+  margin: 30px auto;
+  background: #fff;
+  padding: 30px;
+  border-radius: 8px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+header {
+  text-align: center;
+  border-bottom: 1px solid #e0e0e0;
+  margin-bottom: 10px;
+}
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Navigation */
+nav {
+  background: #fff;
+  padding: 0 20px;
+  border-bottom: 1px solid #e0e0e0;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+.nav-container {
+  max-width: 960px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 60px;
+}
+.nav-brand {
+  font-weight: bold;
+  font-size: 1.5em;
+  color: #2c3e50;
+  text-decoration: none;
+}
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.nav-links a {
+  text-decoration: none;
+  color: #555;
+  font-weight: 500;
+}
+.nav-links a:hover {
+  color: #3498db;
+}
+
+/* Forms & Buttons */
+.auth-form {
+  max-width: 400px;
+  margin: 40px auto;
+}
+.form-group {
+  margin-bottom: 15px;
+}
+.form-group label {
+  display: block;
+  margin-bottom: 5px;
+}
+.form-group input {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  box-sizing: border-box;
+}
+button,
+.button-primary {
+  background-color: #3498db;
+  color: white;
+  border: none;
+  padding: 12px 25px;
+  border-radius: 5px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+  text-decoration: none;
+}
+button:hover,
+.button-primary:hover {
+  background-color: #2980b9;
+}
+.auth-form p {
+  text-align: center;
+  margin-top: 20px;
+}
+#upload-form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+}
+.generation-options {
+  display: flex;
+  gap: 20px;
+}
+.form-group-dynamic {
+  width: 100%;
+  max-width: 500px;
+  text-align: center;
+}
+.form-group-dynamic input {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  box-sizing: border-box;
+  margin-top: 10px;
+}
+
+.auth-prompt {
+    text-align: center;
+}
+
+/* Flash Messages */
+.flash {
+  padding: 15px;
+  margin-bottom: 20px;
+  border-radius: 5px;
+  text-align: center;
+}
+.flash-success {
+  background-color: #d4edda;
+  color: #155724;
+  border: 1px solid #c3e6cb;
+}
+.flash-danger {
+  background-color: #f8d7da;
+  color: #721c24;
+  border: 1px solid #f5c6cb;
+}
+.flash-warning {
+  background-color: #fff3cd;
+  color: #856404;
+  border: 1px solid #ffeeba;
+}
+
+/* Roadmap List */
+.roadmap-list-item {
+  background: #f9f9f9;
+  border: 1px solid #e0e0e0;
+  padding: 20px;
+  margin-bottom: 15px;
+  border-radius: 5px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Roadmap View & Checklist */
+.topic-card {
+  background: #f9f9f9;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  margin-bottom: 25px;
+  padding: 20px;
+}
+.subtopic-card {
+  background: #fff;
+  border: 1px solid #eaeaea;
+  border-radius: 6px;
+  padding: 20px;
+  margin-top: 20px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+.video-container {
+  position: relative;
+  padding-bottom: 56.25%;
+  height: 0;
+  overflow: hidden;
+  max-width: 100%;
+  margin: 15px 0;
+  border-radius: 5px;
+}
+.video-container iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.checklist-container {
+  margin-top: 20px;
+  border-top: 1px solid #f0f0f0;
+  padding-top: 15px;
+}
+.checklist-container h4 {
+  margin-top: 0;
+}
+.checklist-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+.checklist-item input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+}
+.checklist-item label {
+  flex-grow: 1;
+}
+.checklist-item.completed label {
+  text-decoration: line-through;
+  color: #888;
+}
+
+/* Spinners & Loaders */
+.spinner,
+.spinner-small {
+  border: 4px solid #f3f3f3;
+  border-top: 4px solid #3498db;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+.spinner {
+  width: 40px;
+  height: 40px;
+  margin: 0 auto 10px auto;
+}
+.spinner-small {
+  width: 20px;
+  height: 20px;
+}
+#loader {
+  text-align: center;
+}
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* Other utilities */
+.hidden {
+  display: none;
+}

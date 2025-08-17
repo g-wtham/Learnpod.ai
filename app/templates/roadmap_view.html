@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block title %}{{ roadmap.title }} - Roadmap{% endblock %}
+
+{% block content %}
+<div class="roadmap-container" data-roadmap-id="{{ roadmap.id }}">
+    <h1>{{ roadmap.title }}</h1>
+
+    {% set content = roadmap.content_as_json %}
+    {% for topic in content.topics %}
+    {% set topic_loop = loop %}
+    <div class="topic-card">
+        <h2>{{ topic.topic_name }} (Topic {{ topic_loop.index }})</h2>
+        
+        {% for subtopic in topic.subtopics %}
+        <div class="subtopic-card">
+            <h3>{{ subtopic.subtopic_name }}</h3>
+
+            {% if subtopic.video_embed_url %}
+            <div class="video-container">
+                <iframe width="560" height="315" src="{{ subtopic.video_embed_url }}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+            {% else %}
+            <p>No video found for this subtopic.</p>
+            {% endif %}
+
+            <div class="details-section">
+                <div class="project-idea">
+                    <h4>Mini-Project Idea:</h4>
+                    <p>{{ subtopic.mini_project }}</p>
+                </div>
+
+                <div class="checklist-container">
+                    <h4>Learning Checklist</h4>
+                    {% if subtopic.video_url %}
+                    <button class="btn btn-primary btn-generate-checklist" 
+                            data-video-url="{{ subtopic.video_url }}"
+                            data-subtopic-name="{{ subtopic.subtopic_name }}">
+                        Generate Checklist
+                    </button>
+                    {% endif %}
+                    <div class="checklist-content" 
+                         data-checklist-id="checklist-{{ subtopic.subtopic_name|replace(' ', '-') }}">
+                        <!-- Checklist will be loaded here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% endfor %}
+</div>
+
+{% endblock %}

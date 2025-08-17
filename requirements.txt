@@ -1,0 +1,11 @@
+fastapi
+uvicorn[standard]
+jinja2
+sqlalchemy
+python-dotenv
+google-generativeai
+youtube-search-python
+pillow
+python-multipart
+passlib[bcrypt]
+python-jose[cryptography]

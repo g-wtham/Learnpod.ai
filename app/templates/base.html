@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}LearnPod.ai{% endblock %}</title>
+    <link rel="icon" type="image/png" href="{{ request.url_for('static', path='images/favicon.png') }}">
+    <link rel="stylesheet" href="{{ request.url_for('static', path='css/style.css') }}">
+</head>
+<body>
+    <nav>
+        <div class="nav-container">
+            <a href="{{ request.url_for('index') }}" class="nav-brand">LearnPod.ai</a>
+            <div class="nav-links">
+                {% if current_user %}
+                    <a href="{{ request.url_for('my_roadmaps') }}">My Roadmaps</a>
+                    <a href="{{ request.url_for('logout') }}">Logout</a>
+                {% else %}
+                    <a href="{{ request.url_for('login_page') }}">Login</a>
+                    <a href="{{ request.url_for('signup_page') }}">Sign Up</a>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+
+        {% with messages = get_flashed_messages(request) %}
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="flash flash-{{ message.category }}">{{ message.message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+    </div>
+    
+    <script src="{{ request.url_for('static', path='js/script.js') }}"></script>
+</body>
+</html>
